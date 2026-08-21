@@ -4,24 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>แบบฟอร์ม รายรับ/รายจ่าย</title>
-    <!-- โหลดสคริปต์ budgetForm.js แบบ defer -->
     <script src="budgetForm.js" defer></script>
     <style>
-        /* สไตล์เบื้องต้นสำหรับการแสดงผล */
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        .income { color: green; }
-        .expense { color: red; }
-        .summary-box { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        body { font-family: sans-serif; margin: 20px; }
+        .income { color: green; font-weight: bold; }
+        .expense { color: red; font-weight: bold; }
+        .summary-box { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; max-width: 400px; }
         ul { list-style-type: none; padding: 0; }
-        li { margin-bottom: 8px; padding: 6px; border-bottom: 1px solid #eee; }
-        button.delete-btn { margin-left: 10px; color: red; cursor: pointer; }
+        li { margin-bottom: 8px; padding: 8px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; max-width: 500px; }
+        button.delete-btn { color: red; cursor: pointer; margin-left: 10px; }
     </style>
 </head>
 <body>
     <div>
         <h1>แบบฟอร์ม รายรับ/รายจ่าย</h1>
         
-        <!-- สร้างฟอร์มรับข้อมูล -->
         <form id="budgetform">
             <label for="item">ชื่อรายการ:</label>
             <input type="text" id="item" required maxlength="50" placeholder="กรุณากรอกข้อมูล">
@@ -48,7 +45,6 @@
 
         <hr>
 
-        <!-- พื้นที่แสดงผลสรุปยอดเงิน -->
         <h2>สรุปยอดเงิน</h2>
         <div class="summary-box">
             <p>รายรับรวม: <span id="total-income" class="income">0</span> บาท</p>
@@ -56,7 +52,6 @@
             <p>ยอดคงเหลือ: <span id="balance">0</span> บาท</p>
         </div>
 
-        <!-- พื้นที่แสดงรายการรายรับและรายจ่ายทั้งหมด -->
         <h2>รายการทั้งหมด</h2>
         <ul id="transaction-list"></ul>
     </div>
