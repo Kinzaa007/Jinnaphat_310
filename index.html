@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฟอร์ม รายรับ/รายจ่าย</title>
+    <!-- โหลดสคริปต์ budgetForm.js แบบ defer -->
+    <script src="budgetForm.js" defer></script>
+    <style>
+        /* สไตล์เบื้องต้นสำหรับการแสดงผล */
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .income { color: green; }
+        .expense { color: red; }
+        .summary-box { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 8px; padding: 6px; border-bottom: 1px solid #eee; }
+        button.delete-btn { margin-left: 10px; color: red; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>แบบฟอร์ม รายรับ/รายจ่าย</h1>
+        
+        <!-- สร้างฟอร์มรับข้อมูล -->
+        <form id="budgetform">
+            <label for="item">ชื่อรายการ:</label>
+            <input type="text" id="item" required maxlength="50" placeholder="กรุณากรอกข้อมูล">
+            <br><br>
+
+            <label for="amount">จำนวนเงิน:</label>
+            <input type="number" id="amount" required min="1" step="1">
+            <br><br>
+
+            <label for="date">วันที่:</label>
+            <input type="date" id="date" name="date" required>
+            <br><br>
+
+            <label for="select">ประเภทรายการ:</label>
+            <select id="select" name="select" required>
+                <option value="">--ประเภทรายการ--</option>
+                <option value="รายรับ">รายรับ</option>
+                <option value="รายจ่าย">รายจ่าย</option>
+            </select>
+            <br><br>
+
+            <button type="submit">เพิ่มรายการ</button>
+        </form>
+
+        <hr>
+
+        <!-- พื้นที่แสดงผลสรุปยอดเงิน -->
+        <h2>สรุปยอดเงิน</h2>
+        <div class="summary-box">
+            <p>รายรับรวม: <span id="total-income" class="income">0</span> บาท</p>
+            <p>รายจ่ายรวม: <span id="total-expense" class="expense">0</span> บาท</p>
+            <p>ยอดคงเหลือ: <span id="balance">0</span> บาท</p>
+        </div>
+
+        <!-- พื้นที่แสดงรายการรายรับและรายจ่ายทั้งหมด -->
+        <h2>รายการทั้งหมด</h2>
+        <ul id="transaction-list"></ul>
+    </div>
+</body>
+</html>
